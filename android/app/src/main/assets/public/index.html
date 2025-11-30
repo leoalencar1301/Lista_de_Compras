@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  
+  <title>Lista de Compras</title>
+  <meta name="description" content="App para criar e gerenciar listas de compras do mês" />
+  
+  <!-- PWA -->
+  <meta name="theme-color" content="#2D5A3D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Lista Compras" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  
+  <!-- Icons -->
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+  
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body, #root { height: 100%; }
+    body {
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      background: #FAF9F7;
+      -webkit-font-smoothing: antialiased;
+      overscroll-behavior: none;
+    }
+    
+    /* Splash/Loading */
+    .app-loading {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #2D5A3D 0%, #3D7A52 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+    .app-loading-icon {
+      font-size: 64px;
+      margin-bottom: 20px;
+      animation: bounce 1s ease infinite;
+    }
+    .app-loading-text {
+      color: white;
+      font-size: 24px;
+      font-family: 'DM Serif Display', serif;
+    }
+    .app-loading-dots {
+      display: flex;
+      gap: 8px;
+      margin-top: 24px;
+    }
+    .app-loading-dot {
+      width: 10px;
+      height: 10px;
+      background: rgba(255,255,255,0.5);
+      border-radius: 50%;
+      animation: pulse 1.5s ease infinite;
+    }
+    .app-loading-dot:nth-child(2) { animation-delay: 0.2s; }
+    .app-loading-dot:nth-child(3) { animation-delay: 0.4s; }
+    
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.5; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    
+    .app-loading.hide {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+  </style>
+  <script type="module" crossorigin src="/assets/index-CSXUyH8a.js"></script>
+<link rel="manifest" href="/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/registerSW.js"></script></head>
+<body>
+  <div id="root">
+    <div class="app-loading" id="appLoading">
+      <div class="app-loading-icon">🛒</div>
+      <div class="app-loading-text">Lista de Compras</div>
+      <div class="app-loading-dots">
+        <div class="app-loading-dot"></div>
+        <div class="app-loading-dot"></div>
+        <div class="app-loading-dot"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const loader = document.getElementById('appLoading');
+        if (loader) loader.classList.add('hide');
+        setTimeout(() => loader && loader.remove(), 300);
+      }, 800);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="512" height="512" rx="108" fill="url(#gradient)"/>
+  
+  <!-- Cart Icon -->
+  <g transform="translate(96, 96)">
+    <!-- Cart body -->
+    <path d="M48 80H288L272 200H64L48 80Z" fill="white" fill-opacity="0.95"/>
+    
+    <!-- Cart handle -->
+    <path d="M32 64L48 80" stroke="white" stroke-width="16" stroke-linecap="round"/>
+    
+    <!-- Cart wheels -->
+    <circle cx="96" cy="240" r="24" fill="white"/>
+    <circle cx="240" cy="240" r="24" fill="white"/>
+    
+    <!-- Check mark -->
+    <path d="M120 130L150 160L200 100" stroke="#2D5A3D" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  
+  <!-- Decorative elements -->
+  <circle cx="420" cy="100" r="20" fill="white" fill-opacity="0.2"/>
+  <circle cx="380" cy="140" r="12" fill="white" fill-opacity="0.15"/>
+  <circle cx="100" cy="420" r="16" fill="white" fill-opacity="0.2"/>
+  
+  <defs>
+    <linearGradient id="gradient" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3D7A52"/>
+      <stop offset="1" stop-color="#2D5A3D"/>
+    </linearGradient>
+  </defs>
+</svg>
